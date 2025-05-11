@@ -1,0 +1,92 @@
+.tombstone {
+    position: relative;
+    width: 220px;
+    height: 280px;
+    background-color: var(--stone-color);
+    border-radius: 80px 80px 0 0;
+    margin: 2rem auto;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 10px 20px var(--shadow);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tombstone::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.1),
+        transparent 30%,
+        rgba(0, 0, 0, 0.2) 90%
+    );
+    border-radius: inherit;
+    z-index: 1;
+}
+
+.tombstone:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px var(--shadow);
+}
+
+.tombstone-crack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/crack.png');
+    background-size: cover;
+    opacity: 0.1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.tombstone-track-number {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-bg);
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.tombstone-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark-bg);
+    font-weight: bold;
+    line-height: 1.3;
+    position: relative;
+    z-index: 2;
+}
+
+.tombstone-separator {
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--stone-dark), transparent);
+    margin: 0 auto 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.tombstone-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.tombstone-buttons button {
+    font-size: 0.8rem;
+}
+
